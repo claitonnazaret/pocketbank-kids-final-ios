@@ -70,7 +70,9 @@ final class PocketBankKidsUITests: XCTestCase {
         let app = launchLoggedOutApp()
         registerUser(app, name: "Meta UI")
 
-        app.buttons["dashboard_guardar_button"].smartTap(in: app)
+        XCTAssertTrue(app.buttons["dashboard_guardar_button"].waitForExistence(timeout: 5))
+        app.buttons["dashboard_guardar_button"].tap()
+
         XCTAssertTrue(app.navigationBars["Guardar Moedas"].waitForExistence(timeout: 5))
         app.buttons["goal_mode_button"].tap()
 
@@ -86,9 +88,9 @@ final class PocketBankKidsUITests: XCTestCase {
 
         let bicicletaCard = app.staticTexts["Bicicleta"]
         XCTAssertTrue(bicicletaCard.waitForExistence(timeout: 5))
-        bicicletaCard.smartTap(in: app)
+        bicicletaCard.tap()
 
-        XCTAssertTrue(app.staticTexts["Detalhe da Meta"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.navigationBars["Detalhe da Meta"].waitForExistence(timeout: 3))
         app.buttons["R$ 50"].tap()
         app.buttons["Confirmar Aporte de R$ 50 🚀"].tap()
         XCTAssertTrue(app.staticTexts["Bicicleta"].waitForExistence(timeout: 5))
@@ -99,9 +101,10 @@ final class PocketBankKidsUITests: XCTestCase {
         let app = launchLoggedOutApp()
         registerUser(app, name: "Deposito UI")
 
-        app.buttons["dashboard_guardar_button"].smartTap(in: app)
-        XCTAssertTrue(app.navigationBars["Guardar Moedas"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["dashboard_guardar_button"].waitForExistence(timeout: 5))
+        app.buttons["dashboard_guardar_button"].tap()
 
+        XCTAssertTrue(app.navigationBars["Guardar Moedas"].waitForExistence(timeout: 5))
         let origin = app.textFields["text-origem"]
         XCTAssertTrue(origin.waitForExistence(timeout: 5))
         origin.tap()
@@ -114,7 +117,8 @@ final class PocketBankKidsUITests: XCTestCase {
 
         let extratoButton = app.buttons["dashboard_history_button"]
         XCTAssertTrue(extratoButton.waitForExistence(timeout: 5))
-        extratoButton.smartTap(in: app)
+        extratoButton.tap()
+
         XCTAssertTrue(app.navigationBars["Extrato do Cofrinho"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Mesada UI"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Bônus de Boas-Vindas 🎉"].waitForExistence(timeout: 3))
@@ -127,16 +131,20 @@ final class PocketBankKidsUITests: XCTestCase {
 
         let extratoButton = app.buttons["dashboard_history_button"]
         XCTAssertTrue(extratoButton.waitForExistence(timeout: 5))
-        extratoButton.smartTap(in: app)
+        extratoButton.tap()
         XCTAssertTrue(app.navigationBars["Extrato do Cofrinho"].waitForExistence(timeout: 5))
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
-        app.buttons["dashboard_ranking_button"].smartTap(in: app)
+        let rankingButton = app.buttons["dashboard_ranking_button"]
+        XCTAssertTrue(rankingButton.waitForExistence(timeout: 5))
+        rankingButton.tap()
         XCTAssertTrue(app.navigationBars["Ranking Familiar 🏆"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Navegacao UI (Você)"].waitForExistence(timeout: 3))
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
-        app.buttons["dashboard_missions_button"].smartTap(in: app)
+        let missoesButton = app.buttons["dashboard_missions_button"]
+        XCTAssertTrue(missoesButton.waitForExistence(timeout: 5))
+        missoesButton.tap()
         XCTAssertTrue(app.navigationBars["Missões Diárias (API)"].waitForExistence(timeout: 5))
     }
 
@@ -145,7 +153,10 @@ final class PocketBankKidsUITests: XCTestCase {
         let app = launchLoggedOutApp()
         registerUser(app, name: "Missao UI")
 
-        app.buttons["dashboard_missions_button"].smartTap(in: app)
+        let missoesButton = app.buttons["dashboard_missions_button"]
+        XCTAssertTrue(missoesButton.waitForExistence(timeout: 5))
+        missoesButton.tap()
+
         XCTAssertTrue(app.navigationBars["Missões Diárias (API)"].waitForExistence(timeout: 5))
 
         let firstCompleteButton = app.buttons.matching(NSPredicate(format: "label == 'Completar'")).firstMatch
@@ -167,7 +178,10 @@ final class PocketBankKidsUITests: XCTestCase {
         let app = launchLoggedOutApp()
         registerUser(app, name: "Logout UI")
 
-        app.buttons["dashboard_logout_button"].smartTap(in: app)
+        let sairButton = app.buttons["dashboard_logout_button"]
+        XCTAssertTrue(sairButton.waitForExistence(timeout: 5))
+        sairButton.tap()
+
         XCTAssertTrue(app.staticTexts["PocketBank Kids"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["auth_submit_button"].waitForExistence(timeout: 5))
     }
@@ -201,7 +215,7 @@ final class PocketBankKidsUITests: XCTestCase {
         app.launch()
         let sairButton = app.buttons["dashboard_logout_button"]
         if sairButton.waitForExistence(timeout: 2) {
-            sairButton.smartTap(in: app)
+            sairButton.tap()
         }
         return app
     }
@@ -215,21 +229,6 @@ final class PocketBankKidsUITests: XCTestCase {
         } else {
             let currentValue = (field.value as? String) ?? ""
             field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: currentValue.count) + value)
-        }
-    }
-}
-
-private extension XCUIElement {
-    func smartTap(in app: XCUIApplication) {
-        var attempts = 0
-        while !isHittable && attempts < 3 {
-            app.swipeUp()
-            attempts += 1
-        }
-        if isHittable {
-            tap()
-        } else {
-            coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         }
     }
 }
