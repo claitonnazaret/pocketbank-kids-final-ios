@@ -26,12 +26,17 @@ struct AddGoalOrDepositView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Picker("Tipo de Ação", selection: $mode) {
-                    Text("Guardar Moedas 💰").tag(0)
-                    Text("Nova Meta 🎯").tag(1)
+                HStack(spacing: 0) {
+                    modeButton(title: "Guardar Moedas 💰", selectedMode: 0)
+                        .accessibilityIdentifier("deposit_mode_button")
+                    modeButton(title: "Nova Meta 🎯", selectedMode: 1)
+                        .accessibilityIdentifier("goal_mode_button")
                 }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("action-mode-picker")
+                .padding(4)
+                .background(Color(.tertiarySystemGroupedBackground))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
 
                 Section("Detalhes \(mode == 0 ? "do Depósito" : "da Meta")") {
                     TextField(
@@ -66,6 +71,7 @@ struct AddGoalOrDepositView: View {
                         }
                         dismiss()
                     }
+                    .accessibilityIdentifier("add_goal_or_deposit_submit_button")
                     .frame(maxWidth: .infinity)
                     .font(.headline)
                     .foregroundStyle(.orange)
@@ -78,5 +84,24 @@ struct AddGoalOrDepositView: View {
                 }
             }
         }
+    }
+
+    private func modeButton(title: String, selectedMode: Int) -> some View {
+        Button {
+            mode = selectedMode
+        } label: {
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 10)
+                .foregroundStyle(mode == selectedMode ? .primary : .secondary)
+                .background {
+                    if mode == selectedMode {
+                        RoundedRectangle(cornerRadius: 8)
+                            .fill(Color(.systemBackground))
+                    }
+                }
+        }
+        .buttonStyle(.plain)
     }
 }
