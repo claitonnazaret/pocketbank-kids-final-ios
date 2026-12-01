@@ -64,6 +64,7 @@ struct DashboardView: View {
                                 .foregroundStyle(.white)
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
+                        .accessibilityIdentifier("dashboard_guardar_button")
                         
                         Button {
                             router.navigate(to: .missions)
@@ -76,6 +77,7 @@ struct DashboardView: View {
                                 .foregroundStyle(.white)
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
+                        .accessibilityIdentifier("dashboard_missions_button")
                     }
                     
                     HStack(spacing: 12) {
@@ -89,6 +91,7 @@ struct DashboardView: View {
                                 .background(Color(.secondarySystemGroupedBackground))
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
+                        .accessibilityIdentifier("dashboard_history_button")
                         
                         Button {
                             router.navigate(to: .familyRanking)
@@ -100,6 +103,7 @@ struct DashboardView: View {
                                 .background(Color(.secondarySystemGroupedBackground))
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
+                        .accessibilityIdentifier("dashboard_ranking_button")
                     }
                     
                     VStack(alignment: .leading, spacing: 10) {
@@ -169,6 +173,7 @@ struct DashboardView: View {
                     Button("Sair", role: .destructive) {
                         authViewModel.logout()
                     }
+                    .accessibilityIdentifier("dashboard_logout_button")
                 }
             }
             .sheet(isPresented: $bindableRouter.isPresentingAddModal) {

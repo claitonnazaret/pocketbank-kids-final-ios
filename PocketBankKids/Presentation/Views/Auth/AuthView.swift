@@ -88,6 +88,7 @@ struct AuthView: View {
                     .foregroundStyle(.white)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
+                .accessibilityIdentifier("comecar-button")
                 .disabled(viewModel.isLoading)
                 .padding(.horizontal)
                 

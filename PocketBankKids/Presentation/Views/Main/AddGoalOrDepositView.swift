@@ -38,10 +38,11 @@ struct AddGoalOrDepositView: View {
                     TextField(
                         mode == 0 ? "Origem (ex. Mesada, Troco)" : "Nome da Meta (ex. Bicicleta)",
                         text: $title
-                    )
+                    ).accessibilityIdentifier("text-origem")
                     
                     TextField("Valor em R$ (ex: 20.00)", text: $amountText)
                         .keyboardType(.decimalPad)
+                        .accessibilityIdentifier("textfield-valor")
                     
                     if mode == 1 {
                         Picker("Ícone", selection: $selectedIcon) {
