@@ -14,11 +14,19 @@
 			remoteGlobalIDString = 000000000000000100000000;
 			remoteInfo = PocketBankKids;
 		};
+		942C5BF630BF4FE10079EB00 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000100000000;
+			remoteInfo = PocketBankKids;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* PocketBankKids.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PocketBankKids.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		942C5AA330BF49120079EB00 /* PocketBankKidsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PocketBankKidsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		942C5BF230BF4FE10079EB00 /* PocketBankKidsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PocketBankKidsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -30,6 +38,11 @@
 		942C5AA430BF49120079EB00 /* PocketBankKidsTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = PocketBankKidsTests;
+			sourceTree = "<group>";
+		};
+		942C5BF330BF4FE10079EB00 /* PocketBankKidsUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PocketBankKidsUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -45,6 +58,11 @@
 			files = (
 			);
 		};
+		942C5BEF30BF4FE10079EB00 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -53,6 +71,7 @@
 			children = (
 				000000000000000000000010 /* PocketBankKids */,
 				942C5AA430BF49120079EB00 /* PocketBankKidsTests */,
+				942C5BF330BF4FE10079EB00 /* PocketBankKidsUITests */,
 				000000000000000000000020 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -62,6 +81,7 @@
 			children = (
 				000000000000000000000120 /* PocketBankKids.app */,
 				942C5AA330BF49120079EB00 /* PocketBankKidsTests.xctest */,
+				942C5BF230BF4FE10079EB00 /* PocketBankKidsUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -108,6 +128,27 @@
 			productReference = 942C5AA330BF49120079EB00 /* PocketBankKidsTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		942C5BF130BF4FE10079EB00 /* PocketBankKidsUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 942C5BFA30BF4FE10079EB00 /* Build configuration list for PBXNativeTarget "PocketBankKidsUITests" */;
+			buildPhases = (
+				942C5BEE30BF4FE10079EB00 /* Sources */,
+				942C5BEF30BF4FE10079EB00 /* Frameworks */,
+				942C5BF030BF4FE10079EB00 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				942C5BF730BF4FE10079EB00 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				942C5BF330BF4FE10079EB00 /* PocketBankKidsUITests */,
+			);
+			name = PocketBankKidsUITests;
+			productName = PocketBankKidsUITests;
+			productReference = 942C5BF230BF4FE10079EB00 /* PocketBankKidsUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -123,6 +164,10 @@
 						LastSwiftMigration = 2700;
 					};
 					942C5AA230BF49120079EB00 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = 000000000000000100000000;
+					};
+					942C5BF130BF4FE10079EB00 = {
 						CreatedOnToolsVersion = 27.2;
 						TestTargetID = 000000000000000100000000;
 					};
@@ -144,6 +189,7 @@
 			targets = (
 				000000000000000100000000 /* PocketBankKids */,
 				942C5AA230BF49120079EB00 /* PocketBankKidsTests */,
+				942C5BF130BF4FE10079EB00 /* PocketBankKidsUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -155,6 +201,11 @@
 			);
 		};
 		942C5AA130BF49120079EB00 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		942C5BF030BF4FE10079EB00 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -172,6 +223,11 @@
 			files = (
 			);
 		};
+		942C5BEE30BF4FE10079EB00 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -179,6 +235,11 @@
 			isa = PBXTargetDependency;
 			target = 000000000000000100000000 /* PocketBankKids */;
 			targetProxy = 942C5AA730BF49120079EB00 /* PBXContainerItemProxy */;
+		};
+		942C5BF730BF4FE10079EB00 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000100000000 /* PocketBankKids */;
+			targetProxy = 942C5BF630BF4FE10079EB00 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -441,6 +502,49 @@
 			};
 			name = Release;
 		};
+		942C5BF830BF4FE10079EB00 /* Debug configuration for PBXNativeTarget "PocketBankKidsUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = PocketBankKids.PocketBankKidsUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PocketBankKids;
+			};
+			name = Debug;
+		};
+		942C5BF930BF4FE10079EB00 /* Release configuration for PBXNativeTarget "PocketBankKidsUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = PocketBankKids.PocketBankKidsUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PocketBankKids;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -465,6 +569,14 @@
 			buildConfigurations = (
 				942C5AA930BF49120079EB00 /* Debug configuration for PBXNativeTarget "PocketBankKidsTests" */,
 				942C5AAA30BF49120079EB00 /* Release configuration for PBXNativeTarget "PocketBankKidsTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		942C5BFA30BF4FE10079EB00 /* Build configuration list for PBXNativeTarget "PocketBankKidsUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				942C5BF830BF4FE10079EB00 /* Debug configuration for PBXNativeTarget "PocketBankKidsUITests" */,
+				942C5BF930BF4FE10079EB00 /* Release configuration for PBXNativeTarget "PocketBankKidsUITests" */,
 			);
 			defaultConfigurationName = Release;
 		};
