@@ -8,7 +8,7 @@ import SwiftUI
 
 struct HistoryView: View {
     @Bindable var viewModel: DashboardViewModel
-    
+
     var body: some View {
         VStack {
             Picker("Categoria", selection: $viewModel.selectedFilter) {
@@ -19,8 +19,8 @@ struct HistoryView: View {
             }
             .pickerStyle(.segmented)
             .padding()
-            
-            if  viewModel.filteredTransactions.isEmpty {
+
+            if viewModel.filteredTransactions.isEmpty {
                 ContentUnavailableView(
                     "Nenhum registro encontrado",
                     systemImage: "tray",
@@ -49,7 +49,7 @@ struct HistoryView: View {
                 }
             }
         }
-        .navigationTitle("Extrado do Cofrinho")
+        .navigationTitle("Extrato do Cofrinho")
         .navigationBarTitleDisplayMode(.inline)
     }
 }

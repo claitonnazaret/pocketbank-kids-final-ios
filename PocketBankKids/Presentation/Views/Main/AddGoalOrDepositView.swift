@@ -6,17 +6,15 @@
 //
 import SwiftUI
 
-
-
 struct AddGoalOrDepositView: View {
     @Environment(\.dismiss) private var dismiss
     let dashboardViewModel: DashboardViewModel
-    
+
     @State private var mode = 0 // 0 = Depósito rápido, 1 - Nova meta
     @State private var title = ""
     @State private var amountText = ""
     @State private var selectedIcon = "bicycle"
-    
+
     let icons: [(title: String, image: String)] = [
         (title: "Bicicleta", image: "bicycle"),
         (title: "Video Game", image: "gamecontroller.fill"),
@@ -24,7 +22,7 @@ struct AddGoalOrDepositView: View {
         (title: "Livro", image: "book.fill"),
         (title: "Presente", image: "gift.fill")
     ]
-    
+
     var body: some View {
         NavigationStack {
             Form {
@@ -33,17 +31,19 @@ struct AddGoalOrDepositView: View {
                     Text("Nova Meta 🎯").tag(1)
                 }
                 .pickerStyle(.segmented)
-                
+                .accessibilityIdentifier("action-mode-picker")
+
                 Section("Detalhes \(mode == 0 ? "do Depósito" : "da Meta")") {
                     TextField(
                         mode == 0 ? "Origem (ex. Mesada, Troco)" : "Nome da Meta (ex. Bicicleta)",
                         text: $title
-                    ).accessibilityIdentifier("text-origem")
-                    
+                    )
+                    .accessibilityIdentifier("text-origem")
+
                     TextField("Valor em R$ (ex: 20.00)", text: $amountText)
                         .keyboardType(.decimalPad)
                         .accessibilityIdentifier("textfield-valor")
-                    
+
                     if mode == 1 {
                         Picker("Ícone", selection: $selectedIcon) {
                             ForEach(icons, id: \.image) { icon in
@@ -52,13 +52,13 @@ struct AddGoalOrDepositView: View {
                         }
                     }
                 }
-                
+
                 Section {
                     Button(mode == 0 ? "Confirmar Depósito (+XP)" : "Criar Meta") {
                         let normalized = amountText.replacingOccurrences(of: ",", with: ".")
                         guard let value = Double(normalized), value > 0 else { return }
                         let finalTitle = title.isEmpty ? (mode == 0 ? "Depósito no Cofrinho" : "Minha Meta") : title
-                        
+
                         if mode == 0 {
                             dashboardViewModel.makeQuickDeposit(title: finalTitle, amount: value)
                         } else {

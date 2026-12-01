@@ -10,15 +10,16 @@ struct DashboardView: View {
     @State var viewModel: DashboardViewModel
     let authViewModel: AuthViewModel
     @Environment(AppRouter.self) private var router
-    
+    @State private var isPresentingAddModal = false
+
     init(viewModel: DashboardViewModel, authViewModel: AuthViewModel) {
         self.viewModel = viewModel
         self.authViewModel = authViewModel
     }
-    
+
     var body: some View {
         @Bindable var bindableRouter = router
-        
+
         NavigationStack(path: $bindableRouter.path) {
             ScrollView {
                 VStack(spacing: 18) {
@@ -31,7 +32,7 @@ struct DashboardView: View {
                             .foregroundStyle(.green)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
-                    
+
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Olá, \(viewModel.user.name)!")
                             .font(.subheadline)
@@ -47,14 +48,14 @@ struct DashboardView: View {
                     .padding()
                     .background(
                         LinearGradient(colors: [.orange, .pink], startPoint: .topLeading, endPoint: .bottomTrailing)
-                     )
-                     .clipShape(RoundedRectangle(cornerRadius: 18))
-                    
+                    )
+                    .clipShape(RoundedRectangle(cornerRadius: 18))
+
                     AvatarEvolutionCard(user: viewModel.user)
-                    
+
                     HStack(spacing: 12) {
                         Button {
-                            router.isPresentingAddModal = true
+                            isPresentingAddModal = true
                         } label: {
                             Label("Guardar", systemImage: "plus.circle.fill")
                                 .font(.subheadline.bold())
@@ -65,10 +66,8 @@ struct DashboardView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
                         .accessibilityIdentifier("dashboard_guardar_button")
-                        
-                        Button {
-                            router.navigate(to: .missions)
-                        } label: {
+
+                        NavigationLink(value: AppRoute.missions) {
                             Label("Missões", systemImage: "star.circle.fill")
                                 .font(.subheadline.bold())
                                 .frame(maxWidth: .infinity)
@@ -79,11 +78,9 @@ struct DashboardView: View {
                         }
                         .accessibilityIdentifier("dashboard_missions_button")
                     }
-                    
+
                     HStack(spacing: 12) {
-                        Button {
-                            router.navigate(to: .history)
-                        } label: {
+                        NavigationLink(value: AppRoute.history) {
                             Label("Extrato", systemImage: "list.bullet.rectangle")
                                 .font(.subheadline.bold())
                                 .frame(maxWidth: .infinity)
@@ -92,10 +89,8 @@ struct DashboardView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
                         .accessibilityIdentifier("dashboard_history_button")
-                        
-                        Button {
-                            router.navigate(to: .familyRanking)
-                        } label: {
+
+                        NavigationLink(value: AppRoute.familyRanking) {
                             Label("Ranking", systemImage: "trophy.fill")
                                 .font(.subheadline.bold())
                                 .frame(maxWidth: .infinity)
@@ -105,11 +100,11 @@ struct DashboardView: View {
                         }
                         .accessibilityIdentifier("dashboard_ranking_button")
                     }
-                    
+
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Minhas Metas 🎯")
                             .font(.title3.bold())
-                        
+
                         if viewModel.goals.isEmpty {
                             ContentUnavailableView(
                                 "Nenhuma meta ainda",
@@ -118,9 +113,7 @@ struct DashboardView: View {
                             )
                         } else {
                             ForEach(viewModel.goals) { goal in
-                                Button {
-                                    router.navigate(to: .goalDetail(goal))
-                                } label: {
+                                NavigationLink(value: AppRoute.goalDetail(goal)) {
                                     HStack(spacing: 12) {
                                         Image(systemName: goal.icon)
                                             .font(.title2)
@@ -128,7 +121,7 @@ struct DashboardView: View {
                                             .frame(width: 40, height: 40)
                                             .background(Color.orange.opacity(0.15))
                                             .clipShape(Circle())
-                                        
+
                                         VStack(alignment: .leading, spacing: 4) {
                                             HStack {
                                                 Text(goal.title)
@@ -145,10 +138,10 @@ struct DashboardView: View {
                                                         .foregroundStyle(.secondary)
                                                 }
                                             }
-                                            
+
                                             ProgressView(value: goal.progress)
                                                 .tint(goal.isCompleted ? .green : .orange)
-                                            
+
                                             Text("\(goal.currentAmount.formatted(.currency(code: "BRL"))) de \(goal.targetAmount.formatted(.currency(code: "BRL")))")
                                                 .font(.caption.bold())
                                                 .foregroundStyle(.secondary)
@@ -160,6 +153,7 @@ struct DashboardView: View {
                                     .background(Color(.secondarySystemGroupedBackground))
                                     .clipShape(RoundedRectangle(cornerRadius: 14))
                                 }
+                                .buttonStyle(.plain)
                             }
                         }
                     }
@@ -176,7 +170,7 @@ struct DashboardView: View {
                     .accessibilityIdentifier("dashboard_logout_button")
                 }
             }
-            .sheet(isPresented: $bindableRouter.isPresentingAddModal) {
+            .sheet(isPresented: $isPresentingAddModal) {
                 AddGoalOrDepositView(dashboardViewModel: viewModel)
             }
             .navigationDestination(for: AppRoute.self) { route in
@@ -201,6 +195,5 @@ struct DashboardView: View {
                 viewModel.refreshData()
             }
         }
-        
     }
 }
