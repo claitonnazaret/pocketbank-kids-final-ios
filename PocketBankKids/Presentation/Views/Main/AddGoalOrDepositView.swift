@@ -103,5 +103,6 @@ struct AddGoalOrDepositView: View {
                 }
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(selectedMode == 0 ? "guardar_moedas_id" : "nova_meta_id")
     }
 }
