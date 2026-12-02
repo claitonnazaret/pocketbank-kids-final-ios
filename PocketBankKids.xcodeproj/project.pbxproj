@@ -6,6 +6,10 @@
 	objectVersion = 90;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		942C5C8C30C038290079EB00 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 942C5C8B30C038120079EB00 /* README.md */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		942C5AA730BF49120079EB00 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +31,7 @@
 		000000000000000000000120 /* PocketBankKids.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PocketBankKids.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		942C5AA330BF49120079EB00 /* PocketBankKidsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PocketBankKidsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		942C5BF230BF4FE10079EB00 /* PocketBankKidsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PocketBankKidsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		942C5C8B30C038120079EB00 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -69,6 +74,7 @@
 		000000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				942C5C8B30C038120079EB00 /* README.md */,
 				000000000000000000000010 /* PocketBankKids */,
 				942C5AA430BF49120079EB00 /* PocketBankKidsTests */,
 				942C5BF330BF4FE10079EB00 /* PocketBankKidsUITests */,
@@ -198,6 +204,7 @@
 		000000000000000140000000 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				942C5C8C30C038290079EB00 /* README.md in Resources */,
 			);
 		};
 		942C5AA130BF49120079EB00 /* Resources */ = {

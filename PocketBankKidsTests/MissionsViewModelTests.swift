@@ -78,6 +78,23 @@ final class MissionsViewModelTests: XCTestCase {
         }
     }
 
+    func testRetryAfterLoadFailureUsesSamePageAndShowsMissions() async {
+        let service = StubMissionsAPIService()
+        service.error = NSError(domain: "network", code: 1)
+        let viewModel = MissionsViewModel(user: user, repository: repository, apiService: service)
+
+        await viewModel.loadMissions()
+        if case .error = viewModel.state { } else { XCTFail("O estado deveria ser error.") }
+
+        service.error = nil
+        service.responses = [DummyProductsResponse(products: [mission(1)], total: 1)]
+        await viewModel.loadMissions()
+
+        if case .success = viewModel.state { } else { XCTFail("O estado deveria ser success.") }
+        XCTAssertEqual(viewModel.missions.map(\.id), [1])
+        XCTAssertEqual(service.requests.map(\.skip), [0, 0])
+    }
+
     func testCompletingMissionUpdatesRepositoryAndViewModel() async {
         let service = StubMissionsAPIService()
         service.responses = [DummyProductsResponse(products: [mission(5)], total: 1)]

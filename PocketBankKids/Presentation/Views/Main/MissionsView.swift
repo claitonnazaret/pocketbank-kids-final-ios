@@ -21,6 +21,7 @@ struct MissionsView: View {
             case .error(let message) where viewModel.missions.isEmpty:
                 ContentUnavailableView {
                     Label("Ops! Algo deu errado", systemImage: "wifi.exclamationmark")
+                        .accessibilityIdentifier("missions_error_title")
                 } description: {
                     Text(message)
                 } actions: {
@@ -28,6 +29,7 @@ struct MissionsView: View {
                         Task { await viewModel.loadMissions() }
                     }
                     .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("missions_retry_button")
                 }
                 
             default:
@@ -64,6 +66,7 @@ struct MissionsView: View {
                                     Label("Resgatada", systemImage: "checkmark.circle.fill")
                                         .font(.caption.bold())
                                         .foregroundStyle(.green)
+                                        .accessibilityIdentifier("mission_completed_\(mission.id)")
                                 } else {
                                     Button("Completar") {
                                         viewModel.completeMission(mission)
@@ -72,6 +75,7 @@ struct MissionsView: View {
                                     .buttonStyle(.borderedProminent)
                                     .tint(.blue)
                                     .controlSize(.small)
+                                    .accessibilityIdentifier("mission_complete_\(mission.id)")
                                 }
                             }
                         }

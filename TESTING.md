@@ -1,18 +1,16 @@
 # Testes automatizados
 
-A pasta `PocketBankKidsTests` contém testes unitários XCTest para os modelos de domínio, persistência SwiftData, regras de negócio dos view models, autenticação e carregamento/paginação de missões.
+O projeto possui dois targets XCTest:
 
-## Ativar no Xcode
+- `PocketBankKidsTests`: regras de domínio, persistência SwiftData, view models e repositório.
+- `PocketBankKidsUITests`: fluxos de autenticação, dashboard, depósito, metas, extrato, missões e ranking.
 
-O projeto ainda não possui um target de testes. Para executar os arquivos desta pasta:
+## Executar
 
-1. Abra `PocketBankKids.xcodeproj` no Xcode.
-2. Escolha **File > New > Target… > Unit Testing Bundle** e nomeie o target `PocketBankKidsTests`.
-3. Configure o **Host Application** como `PocketBankKids` e o **Product Module Name** como `PocketBankKidsTests`.
-4. Adicione os arquivos de `PocketBankKidsTests/` ao target recém-criado (marque **Copy items if needed** se necessário).
-5. Confirme que o target de testes tem `PocketBankKids` como Target Dependency e que `@testable import PocketBankKids` compila.
-6. Selecione o scheme `PocketBankKids` e execute **Product > Test** (⌘U).
+Abra `PocketBankKids.xcodeproj` no Xcode, selecione o scheme `PocketBankKids` e execute **Product > Test** (⌘U). Os testes UI precisam de um simulador iOS compatível com a versão mínima definida no projeto.
 
-Os testes de persistência usam `ModelContainer` em memória e os testes de missões usam um serviço falso; não dependem de rede nem de dados persistidos no dispositivo.
+Os testes UI criam contas com e-mails únicos e iniciam o app com `-ui-testing`. Nesse modo, a tela de missões usa respostas locais determinísticas, sem depender de disponibilidade de rede. O argumento `-ui-testing-missions-empty` exercita o estado vazio; `-ui-testing-missions-error` provoca uma falha inicial e retorna missões na tentativa seguinte. Fora do modo de teste, o app continua usando a API real.
 
-A cobertura é focada em regras de domínio e fluxos de estado. Views SwiftUI visuais normalmente exigem testes de UI adicionais com `XCUITest` e um target de UI Testing separado.
+## Limites de cobertura
+
+Os testes UI validam fluxos e resultados observáveis pela interface, mas não garantem cobertura de 100% das linhas ou dos caminhos internos. A cobertura de regras e condições de erro internas deve ser verificada também nos testes unitários e pelo relatório de cobertura do Xcode.
