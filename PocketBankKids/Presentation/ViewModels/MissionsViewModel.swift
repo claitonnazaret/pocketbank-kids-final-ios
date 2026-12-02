@@ -83,12 +83,14 @@ final class MissionsViewModel {
     }
 }
 
-private struct UITestMissionsAPIService: MissionsAPIServiceProtocol {
+private actor UITestMissionsAPIService: MissionsAPIServiceProtocol {
+    private var hasFailed = false
+
     func fetchMissions(limit: Int, skip: Int) async throws -> DummyProductsResponse {
         let arguments = ProcessInfo.processInfo.arguments
 
-        if arguments.contains("-ui-testing-missions-error") {
-            try await Task.sleep(for: .milliseconds(800))
+        if arguments.contains("-ui-testing-missions-error") && !hasFailed {
+            hasFailed = true
             throw URLError(.notConnectedToInternet)
         }
 

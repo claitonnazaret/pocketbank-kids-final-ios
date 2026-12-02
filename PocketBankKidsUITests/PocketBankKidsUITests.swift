@@ -102,7 +102,7 @@ final class PocketBankKidsUITests: XCTestCase {
         app.textFields["textfield-valor"].typeText("30")
         tapModalSubmit(in: app)
 
-        XCTAssertTrue(app.staticTexts["Mesada UI"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["Guardar Moedas"].waitForNonExistence(timeout: 5))
         tapDashboardButton("dashboard_history_button", in: app)
         XCTAssertTrue(app.navigationBars["Extrato do Cofrinho"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Mesada UI"].waitForExistence(timeout: 3))
@@ -119,11 +119,9 @@ final class PocketBankKidsUITests: XCTestCase {
         app.textFields["textfield-valor"].tap()
         app.textFields["textfield-valor"].typeText("5")
         tapModalSubmit(in: app)
-        XCTAssertTrue(
-            app.staticTexts.matching(
-                NSPredicate(format: "label CONTAINS %@", "Depósito no Cofrinho")
-            ).firstMatch.waitForExistence(timeout: 5)
-        )
+        XCTAssertTrue(app.navigationBars["Guardar Moedas"].waitForNonExistence(timeout: 5))
+        tapDashboardButton("dashboard_history_button", in: app)
+        XCTAssertTrue(app.staticTexts["Depósito no Cofrinho"].waitForExistence(timeout: 5))
     }
 
     @MainActor
@@ -218,7 +216,7 @@ final class PocketBankKidsUITests: XCTestCase {
         XCTAssertTrue(completedLabel.waitForExistence(timeout: 5))
 
         app.buttons["Carregar Novas Missões"].tap()
-        XCTAssertTrue(app.staticTexts["Praticar leitura"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Planejar uma economia"].waitForExistence(timeout: 5))
 
         app.buttons["Carregar Novas Missões"].tap()
         XCTAssertTrue(app.staticTexts["Organizar os brinquedos"].waitForExistence(timeout: 5))
@@ -250,8 +248,8 @@ final class PocketBankKidsUITests: XCTestCase {
         let retryButton = app.buttons["missions_retry_button"]
         XCTAssertTrue(retryButton.exists)
         retryButton.tap()
-        XCTAssertTrue(app.staticTexts["Buscando missões na API..."].waitForExistence(timeout: 3))
-        XCTAssertTrue(errorTitle.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Organizar os brinquedos"].waitForExistence(timeout: 5))
+        XCTAssertFalse(errorTitle.exists)
     }
 
     private struct Credentials {

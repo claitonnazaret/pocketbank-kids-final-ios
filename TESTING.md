@@ -9,7 +9,7 @@ O projeto possui dois targets XCTest:
 
 Abra `PocketBankKids.xcodeproj` no Xcode, selecione o scheme `PocketBankKids` e execute **Product > Test** (⌘U). Os testes UI precisam de um simulador iOS compatível com a versão mínima definida no projeto.
 
-Os testes UI criam contas com e-mails únicos e iniciam o app com `-ui-testing`. Nesse modo, a tela de missões usa respostas locais determinísticas, sem depender de disponibilidade de rede. Os argumentos `-ui-testing-missions-empty` e `-ui-testing-missions-error` exercitam os estados vazio e de falha; fora do modo de teste, o app continua usando a API real.
+Os testes UI criam contas com e-mails únicos e iniciam o app com `-ui-testing`. Nesse modo, a tela de missões usa respostas locais determinísticas, sem depender de disponibilidade de rede. O argumento `-ui-testing-missions-empty` exercita o estado vazio; `-ui-testing-missions-error` provoca uma falha inicial e retorna missões na tentativa seguinte. Fora do modo de teste, o app continua usando a API real.
 
 ## Limites de cobertura
 
