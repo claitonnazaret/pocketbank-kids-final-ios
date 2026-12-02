@@ -91,7 +91,7 @@ final class PocketBankKidsUITests: XCTestCase {
         let app = launchLoggedOutApp()
         registerUser(app, name: "Depósito UI")
 
-        app.buttons["dashboard_guardar_button"].tap()
+        tapDashboardButton("dashboard_guardar_button", in: app)
         XCTAssertTrue(app.navigationBars["Guardar Moedas"].waitForExistence(timeout: 3))
         tapModalSubmit(in: app)
         XCTAssertTrue(app.navigationBars["Guardar Moedas"].exists)
@@ -103,7 +103,7 @@ final class PocketBankKidsUITests: XCTestCase {
         tapModalSubmit(in: app)
 
         XCTAssertTrue(app.staticTexts["Mesada UI"].waitForExistence(timeout: 5))
-        app.buttons["dashboard_history_button"].tap()
+        tapDashboardButton("dashboard_history_button", in: app)
         XCTAssertTrue(app.navigationBars["Extrato do Cofrinho"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Mesada UI"].waitForExistence(timeout: 3))
 
@@ -115,7 +115,7 @@ final class PocketBankKidsUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Mesada UI"].waitForExistence(timeout: 3))
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        app.buttons["dashboard_guardar_button"].tap()
+        tapDashboardButton("dashboard_guardar_button", in: app)
         app.textFields["textfield-valor"].tap()
         app.textFields["textfield-valor"].typeText("5")
         tapModalSubmit(in: app)
@@ -131,11 +131,11 @@ final class PocketBankKidsUITests: XCTestCase {
         let app = launchLoggedOutApp()
         registerUser(app, name: "Meta UI")
 
-        app.buttons["dashboard_guardar_button"].tap()
+        tapDashboardButton("dashboard_guardar_button", in: app)
         app.buttons["Cancelar"].tap()
         XCTAssertTrue(app.staticTexts["Minhas Metas 🎯"].waitForExistence(timeout: 3))
 
-        app.buttons["dashboard_guardar_button"].tap()
+        tapDashboardButton("dashboard_guardar_button", in: app)
         app.buttons["goal_mode_button"].tap()
         XCTAssertTrue(app.navigationBars["Criar Meta"].waitForExistence(timeout: 3))
         tapModalSubmit(in: app)
@@ -148,7 +148,7 @@ final class PocketBankKidsUITests: XCTestCase {
         tapModalSubmit(in: app)
         XCTAssertTrue(app.staticTexts["Bicicleta UI"].waitForExistence(timeout: 5))
 
-        goalButton(named: "Bicicleta UI", in: app).tap()
+        tapWhenVisible(goalButton(named: "Bicicleta UI", in: app), in: app)
         XCTAssertTrue(app.staticTexts["0% concluído"].waitForExistence(timeout: 3))
         app.buttons["R$ 25"].tap()
         app.buttons["Confirmar Aporte de R$ 25 🚀"].tap()
@@ -160,7 +160,7 @@ final class PocketBankKidsUITests: XCTestCase {
         let app = launchLoggedOutApp()
         registerUser(app, name: "Conquista UI")
 
-        app.buttons["dashboard_guardar_button"].tap()
+        tapDashboardButton("dashboard_guardar_button", in: app)
         app.buttons["goal_mode_button"].tap()
         app.textFields["text-origem"].tap()
         app.textFields["text-origem"].typeText("Livro UI")
@@ -168,17 +168,17 @@ final class PocketBankKidsUITests: XCTestCase {
         app.textFields["textfield-valor"].typeText("10")
         tapModalSubmit(in: app)
 
-        goalButton(named: "Livro UI", in: app).tap()
+        tapWhenVisible(goalButton(named: "Livro UI", in: app), in: app)
         app.buttons["R$ 25"].tap()
         app.buttons["Confirmar Aporte de R$ 25 🚀"].tap()
         XCTAssertTrue(app.staticTexts["Parabéns! Você conquistou 'Livro UI' (+100 XP) 🏆"].waitForExistence(timeout: 5))
 
-        goalButton(named: "Livro UI", in: app).tap()
+        tapWhenVisible(goalButton(named: "Livro UI", in: app), in: app)
         XCTAssertTrue(app.staticTexts["Meta Conquistada! Parabéns"].waitForExistence(timeout: 3))
         XCTAssertFalse(app.buttons["Confirmar Aporte de R$ 10 🚀"].exists)
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        app.buttons["dashboard_history_button"].tap()
+        tapDashboardButton("dashboard_history_button", in: app)
         app.segmentedControls.buttons["Meta Concluída"].tap()
         XCTAssertTrue(app.staticTexts["Cofrinho: Livro UI"].waitForExistence(timeout: 5))
     }
@@ -188,7 +188,7 @@ final class PocketBankKidsUITests: XCTestCase {
         let app = launchLoggedOutApp()
         registerUser(app, name: "Ranking UI")
 
-        app.buttons["dashboard_ranking_button"].tap()
+        tapDashboardButton("dashboard_ranking_button", in: app)
         XCTAssertTrue(app.navigationBars["Ranking Familiar 🏆"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Ranking UI (Você)"].exists)
         XCTAssertTrue(app.staticTexts["Mamãe Clara"].exists)
@@ -202,23 +202,30 @@ final class PocketBankKidsUITests: XCTestCase {
         let app = launchLoggedOutApp()
         registerUser(app, name: "Missões UI")
 
-        app.buttons["dashboard_missions_button"].tap()
+        tapDashboardButton("dashboard_missions_button", in: app)
         XCTAssertTrue(app.navigationBars["Missões Diárias (API)"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Organizar os brinquedos"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Completar"].firstMatch.waitForExistence(timeout: 3))
+        let completeButton = app.buttons["mission_complete_900001"]
+        XCTAssertTrue(completeButton.waitForExistence(timeout: 3))
+        let missionCell = app.cells.containing(.staticText, identifier: "Organizar os brinquedos").firstMatch
+        if !completeButton.isHittable && missionCell.exists {
+            missionCell.swipeUp()
+        }
+        XCTAssertTrue(completeButton.isHittable)
 
-        app.buttons["Completar"].firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["Resgatada"].waitForExistence(timeout: 5))
+        completeButton.tap()
+        let completedLabel = app.descendants(matching: .any)["mission_completed_900001"]
+        XCTAssertTrue(completedLabel.waitForExistence(timeout: 5))
 
         app.buttons["Carregar Novas Missões"].tap()
         XCTAssertTrue(app.staticTexts["Praticar leitura"].waitForExistence(timeout: 5))
 
         app.buttons["Carregar Novas Missões"].tap()
         XCTAssertTrue(app.staticTexts["Organizar os brinquedos"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Resgatada"].exists)
+        XCTAssertTrue(completedLabel.exists)
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        app.buttons["dashboard_history_button"].tap()
+        tapDashboardButton("dashboard_history_button", in: app)
         XCTAssertTrue(app.staticTexts["Missão: Organizar os brinquedos"].waitForExistence(timeout: 5))
     }
 
@@ -227,7 +234,7 @@ final class PocketBankKidsUITests: XCTestCase {
         let app = launchLoggedOutApp(additionalArguments: ["-ui-testing-missions-empty"])
         registerUser(app, name: "Missões vazias UI")
 
-        app.buttons["dashboard_missions_button"].tap()
+        tapDashboardButton("dashboard_missions_button", in: app)
         XCTAssertTrue(app.staticTexts["Nenhuma missão disponível"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["Carregar Novas Missões"].exists)
     }
@@ -237,11 +244,14 @@ final class PocketBankKidsUITests: XCTestCase {
         let app = launchLoggedOutApp(additionalArguments: ["-ui-testing-missions-error"])
         registerUser(app, name: "Erro de missão UI")
 
-        app.buttons["dashboard_missions_button"].tap()
-        XCTAssertTrue(app.staticTexts["Ops! Algo deu errado"].waitForExistence(timeout: 5))
-        app.buttons["Tentar Novamente"].tap()
-        XCTAssertTrue(app.staticTexts["Buscando missões na API..."].waitForExistence(timeout: 2))
-        XCTAssertTrue(app.staticTexts["Ops! Algo deu errado"].waitForExistence(timeout: 5))
+        tapDashboardButton("dashboard_missions_button", in: app)
+        let errorTitle = app.descendants(matching: .any)["missions_error_title"]
+        XCTAssertTrue(errorTitle.waitForExistence(timeout: 5))
+        let retryButton = app.buttons["missions_retry_button"]
+        XCTAssertTrue(retryButton.exists)
+        retryButton.tap()
+        XCTAssertTrue(app.staticTexts["Buscando missões na API..."].waitForExistence(timeout: 3))
+        XCTAssertTrue(errorTitle.waitForExistence(timeout: 5))
     }
 
     private struct Credentials {
@@ -263,6 +273,7 @@ final class PocketBankKidsUITests: XCTestCase {
         app.secureTextFields["Senha (mín. 4 dígitos)"].typeText(password)
         app.buttons["auth_submit_button"].tap()
         XCTAssertTrue(app.staticTexts["Olá, \(name)!"].waitForExistence(timeout: 5))
+        dismissSavePasswordPromptIfPresent(in: app, waitForPrompt: true)
         return Credentials(email: email, password: password)
     }
 
@@ -272,6 +283,7 @@ final class PocketBankKidsUITests: XCTestCase {
         app.launchArguments = ["-ui-testing"] + additionalArguments
         app.launch()
 
+        dismissSavePasswordPromptIfPresent(in: app, waitForPrompt: true)
         let logoutButton = app.buttons["dashboard_logout_button"]
         if logoutButton.waitForExistence(timeout: 5) {
             logoutButton.tap()
@@ -283,6 +295,53 @@ final class PocketBankKidsUITests: XCTestCase {
     @MainActor
     private func goalButton(named title: String, in app: XCUIApplication) -> XCUIElement {
         app.buttons.containing(.staticText, identifier: title).firstMatch
+    }
+
+    @MainActor
+    private func tapDashboardButton(_ identifier: String, in app: XCUIApplication) {
+        dismissSavePasswordPromptIfPresent(in: app, waitForPrompt: true)
+        let button = app.buttons[identifier]
+        let scrollView = app.scrollViews.firstMatch
+
+        for _ in 0..<3 where !button.isHittable {
+            if scrollView.exists {
+                scrollView.swipeUp()
+            } else {
+                app.swipeUp()
+            }
+        }
+
+        XCTAssertTrue(button.isHittable, "Dashboard button \(identifier) should be visible before tapping.")
+        button.tap()
+    }
+
+    @MainActor
+    private func tapWhenVisible(_ element: XCUIElement, in app: XCUIApplication) {
+        let scrollView = app.scrollViews.firstMatch
+        for _ in 0..<3 where !element.isHittable {
+            if scrollView.exists {
+                scrollView.swipeUp()
+            } else {
+                app.swipeUp()
+            }
+        }
+        XCTAssertTrue(element.isHittable)
+        element.tap()
+    }
+
+    @MainActor
+    private func dismissSavePasswordPromptIfPresent(
+        in app: XCUIApplication,
+        waitForPrompt: Bool = false
+    ) {
+        let labels = ["Agora Não", "Not Now", "Não Salvar", "Don't Save"]
+        let dismissButton = app.buttons.matching(
+            NSPredicate(format: "label IN %@", labels)
+        ).firstMatch
+
+        if dismissButton.exists || (waitForPrompt && dismissButton.waitForExistence(timeout: 2)) {
+            dismissButton.tap()
+        }
     }
 
     @MainActor

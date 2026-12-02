@@ -88,7 +88,7 @@ private struct UITestMissionsAPIService: MissionsAPIServiceProtocol {
         let arguments = ProcessInfo.processInfo.arguments
 
         if arguments.contains("-ui-testing-missions-error") {
-            try await Task.sleep(for: .milliseconds(350))
+            try await Task.sleep(for: .milliseconds(800))
             throw URLError(.notConnectedToInternet)
         }
 
